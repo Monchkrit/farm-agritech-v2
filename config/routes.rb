@@ -1,11 +1,7 @@
 Rails.application.routes.draw do  
   resources :listings
-  get 'pages/about'
-  get 'pages/contact'
   get 'pages/terms'
   get 'pages/privacy'
-  get 'pages/fatlsp'
-  get 'pages/btcpay'
   get 'planttypes/index'
   get 'planttypes/import'
   get 'chorizons/index'

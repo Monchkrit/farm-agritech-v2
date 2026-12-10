@@ -2,52 +2,59 @@ require 'rails_helper'
 
 RSpec.describe "Public pages", type: :request do
   describe "GET /" do
-    it "renders the Farm AgriTech home page" do
+    it "renders the Farm AgriTech home page without marketing or contact sections" do
       get root_path
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Farm AgriTech Computers and Farm IT Services")
-      expect(response.body).to include("What is FAT IT?")
       expect(response.body).to include("Market Listings")
       expect(response.body).to include("PlantForm Introduction")
+      expect(response.body).to include("FAT-Logo-Web")
+      expect(response.body).to include("ManInField")
+      expect(response.body).not_to include("Farm AgriTech Computers and Farm IT Services")
+      expect(response.body).not_to include("What is FAT IT?")
+      expect(response.body).not_to include("Farm AgriTech Bitcoin Services")
+      expect(response.body).not_to include("FAT Funding")
+      expect(response.body).not_to include("googletagmanager")
+      expect(response.body).not_to include("gtag")
+      expect(response.body).not_to include("pages/contact")
+      expect(response.body).not_to include("pages/about")
+      expect(response.body).not_to include("pages/fatlsp")
+    end
+
+    it "renders the signed-in header without About Us or Contact Us links" do
+      user = create(:user)
+      sign_in user
+      get root_path
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Terms and Conditions")
+      expect(response.body).to include("Privacy Notice")
+      expect(response.body).not_to include("About Us")
+      expect(response.body).not_to include("Contact Us")
     end
   end
 
-  describe "marketing and legal pages" do
-    it "renders /pages/about" do
-      get pages_about_path
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Farm Computing Service and Support")
-      expect(response.body).to include("Leaders in Regenerative Farming")
+  describe "removed marketing/contact routes and legal pages" do
+    it "does not route removed marketing and contact pages" do
+      ["/pages/about", "/pages/contact", "/pages/fatlsp", "/pages/btcpay"].each do |path|
+        expect { get path }.to raise_error(ActionController::RoutingError)
+      end
     end
 
-    it "renders /pages/contact" do
-      get pages_contact_path
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include("All Inqueries to D.R.B. Enterprises or Farm AgriTech")
-      expect(response.body).to include("dbuckman@farm-agritech.com")
-    end
-
-    it "renders /pages/terms" do
+    it "renders /pages/terms without contact or entity info" do
       get pages_terms_path
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Welcome to Farm-Agritech.com")
       expect(response.body).to include("PRIVACY")
+      expect(response.body).not_to include("D.R.B. Enterprises")
+      expect(response.body).not_to include("P.O. Box")
+      expect(response.body).not_to include("97332")
+      expect(response.body).not_to include("Charlotte")
+      expect(response.body).not_to include("farm-agritech.com.net")
     end
 
-    it "renders /pages/privacy" do
+    it "renders /pages/privacy without third-party advertising or 800 number text" do
       get pages_privacy_path
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("What Personal Information About Customers Does Farm-AgriTech.com Gather?")
-    end
-
-    it "renders /pages/fatlsp and /pages/btcpay" do
-      get pages_fatlsp_path
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Farm AgriTech Bitcoin Lightning services provider")
-
-      get pages_btcpay_path
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Help Fund Farm AgriTech Startup")
+      expect(response.body).not_to include("third-party advertising")
+      expect(response.body).not_to include("800 number")
     end
   end
 
@@ -56,6 +63,7 @@ RSpec.describe "Public pages", type: :request do
       get listings_path
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("AgriTech and Market Garden Products")
+      expect(response.body).not_to include("gtag")
 
       [
         agritechs_path,
