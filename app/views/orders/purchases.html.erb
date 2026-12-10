@@ -1,0 +1,47 @@
+<div class="container-fluid">
+  <div class="container-md text-center work-box gardens-head">
+    <p class="display-4" id="top">Your Reserve History</p>
+  </div>
+  <div class="row">
+    <div class="col">
+      <h4><small class="text-muted"><%= @time.to_formatted_s(:long) %></small></h4>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <table class="table table-hover">
+        <thead class="thead-dark">
+          <th class="center">Image</th>
+          <th>Order Verified</th>
+          <th class="center">Item</th>
+          <th class="center">Price</th>
+          <th class="center">Farmer's Name</th>
+          <th>Pickup Address</th>
+          <th class="center">Contact Number or Email</th>
+        </thead>
+        <% @orders.each do |order| %>
+          <tr>
+            <td class="center"><%= image_tag order.listing.picture.url, class:"img-thumbnail" %></td>
+            <% if order.verified == true %>      
+            <th class="badge badge-pill badge-success">Verified</td>
+            <% else %>
+            <th class="badge badge-pill badge-dark">Unverified</td>
+            <% end %>
+            <td class="center"><%= order.listing.name %></td>
+            <td class="center">
+              <p><%= number_to_currency(order.listing.price) %></p>
+              <p><%= order.listing.price_in_btc %> Sats</p>
+              <% if order.listing.product_type == "FAT PC" %>
+                <p>Plus FAT IT and Microsoft Licenses</p>
+              <% end %>
+            </td>
+            <td class="center"><%= order.farmer.first_name %> <%= order.farmer.last_name %></td>
+            <% @listing = Listing.find_by_id(order.listing_id) %>
+            <td><%= @listing.street %><br />
+              <%= @listing.city %>, <%= order.state %><br />
+              <%= @listing.zipcode %><br /></td>      
+            <td class="center"><%= @listing.telephone %><br />
+          </tr>
+        <% end %>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,75 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-center">
+      <%= image_tag "FAT-Logo-Web.jpg", class:"rounded mx-auto img-fluid mb-3" %>
+  </div>
+  <div class="d-flex justify-content-center">
+      <%= image_tag "ManInField.jpg", class:"pic-box" %>
+  </div>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col sm-1">
+        <p class="h4 display-5">
+          Farm AgriTech Computers and Farm IT Services
+        </p>
+        <p class="h3">Click Here to View Products</p>
+        <a class="h5"><%= link_to "Market Listings", listings_path, class: "button-box btn btn-info ms-2" %></a>
+      </div>
+    </div><br />
+    <div class="row">
+      <div class="col sm-1 jumbotron pne-box">
+        <p class="h1"><strong>What is FAT IT?</strong></p>
+        <ul class="list-unstyled">
+          <li><p class="h3"><strong>Low cost computer acquisition</strong><p></li>
+          <li><p class="h3"><strong>Free Custom computer setup configuration and delivery</strong><p></li>
+          <li><p class="h3"><strong>Low cost Microsoft Licensing acquisition and maintenance</strong></p></li>
+          <li class="list-group-item mt-n1 ms-n1">
+            <p class="h4">
+            Required Microsoft Licenses
+            </p>
+            <p><strong>
+            Enterprise Mobility + Security E3
+            </strong></p>
+            <p><strong>Monthly: $10.60</strong</p>
+            <p><strong>
+            Microsoft Defender for Endpoint P1
+            </strong></p>
+            <p><strong>Monthly: $3.00</strong></p>
+            <p class="h5">
+            Optional Microsoft License
+            </p>
+            <p><strong>
+            Microsoft 365 Business Standard
+            </strong></p>
+            <p><strong>Monthly: $12.50</strong></p>
+          </li>
+          <li><p class="h3"><strong>Systems administration and IT service</strong></p></li>
+          <p><strong>
+            FAT Support Cost Monthly: $50
+          </p></strong>
+          <li><p class="h3"><strong>Cloud computing support</strong></P></li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col sm-1">    
+        <p class="h4 display-5">
+          Farm AgriTech Bitcoin Services
+        </p>
+        <p class="h5">Full Bitcoin node installation</p>
+        <p class="h5">Ligntning node installation</p>
+        <p class="h5">Lightning payment channel creation and liquidity management</p>
+        <p class="h5">Onsite and remote assistance</p>
+        <p class="h4">Please click here to help fund Farm AgriTech</p>
+        <a><%= link_to "FAT Funding", src="https://fatrg1.eastus.cloudapp.azure.com/apps/dMDGNWUwnjueN7cuR6NKfJkBcrE/crowdfund", class: "button-box btn btn-info ms-2" %></a>
+        <p class="display-5">Click Here to Learn More</p>
+        <a><%= link_to pages_fatlsp_path do %><%= image_tag "pngimg.com - bitcoin_PNG8.png", class: "rounded img-fluid pne-box px-3" %><% end %></a>      
+      </div>
+    </div>
+    <div class="row">
+      <p class="h4">If you are interested in using PlantForm to manage your market garden please view the PlantForm introduction video here: 
+        <%= link_to "PlantForm Introduction", "https://youtu.be/Lrv7PZ--SaU" %>
+      </p>
+    </div>
+    <p class="strong">The app used to be called Plantform, so do not be confused by the graphics in the video. All functionality remains the same.</p>
+  </div>
+</div>
